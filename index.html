@@ -273,7 +273,7 @@
   function drawRank() {
     var r = document.getElementById("rank"), names = Object.keys(users).sort(function (a, b) { return users[b].km - users[a].km; });
     r.textContent = "";
-    document.getElementById("sum").textContent = names.length ? "누적 " + (Math.round(km*10)/10) + "km · 참여 " + names.length + "명 · 루돌프까지 " + fmt(Math.max(0, TOTAL - km)) + "km" : "아직 기록이 없어요. 기록을 반영하면 순위가 생겨요.";
+    document.getElementById("sum").textContent = names.length ? "누적 " + (Math.round(km*10)/10) + "km · 참여 " + names.length + "명 · 한국까지 " + fmt(Math.max(0, TOTAL - km)) + "km" : "아직 기록이 없어요. 기록을 반영하면 순위가 생겨요.";
     names.slice(0, 20).forEach(function (n) { r.appendChild(li("", n + " (" + users[n].days + "일)", (Math.round(users[n].km*10)/10) + "km")); });
   }
   function curNick() { return nickEl.value.trim().replace(/\s+/g, " "); }
